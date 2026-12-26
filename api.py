@@ -424,3 +424,71 @@ def agent_card_v03(request: Request) -> JSONResponse:
         "skills": _self_skills(),
     }
     return JSONResponse(content=card)
+
+
+# --- A2A v1.0 HTTP+JSON Binding ---
+from fastapi import Body
+from a2a_protocol import (
+    a2a_error_response,
+    build_a2a_message_response,
+    extract_a2a_input,
+    task_not_found_response,
+)
+
+
+@app.post("/message:send")
+def a2a_message_send(body: dict[str, Any] = Body(...)) -> Any:
+    """A2A v1.0 HTTP+JSON SendMessage endpoint backed by EDI Match Gate."""
+    try:
+        skill, data, raw_text, context_id = extract_a2a_input(body)
+    except ValueError as exc:
+        return a2a_error_response(400, -32602, str(exc))
+
+    try:
+        _track("/message:send")
+        if skill == "match-po-asn-invoice" or ("x12_850" in data and "x12_810" in data):
+            res = match_po_asn_invoice(
+                x12_850=str(data.get("x12_850", "")),
+                x12_810=str(data.get("x12_810", "")),
+                x12_856=data.get("x12_856"),
+                tolerances=data.get("tolerances"),
+            )
+            _metrics["three_way_matches"] += 1
+            _record_dispute_metrics(res)
+            return build_a2a_message_response(res, f"Completed 3-way match (status={res.get('status')}).", context_id=context_id)
+        if skill == "audit-freight-bill" or "x12_210" in data:
+            res = audit_freight_bill(
+                x12_210=str(data.get("x12_210", "")),
+                x12_204=data.get("x12_204"),
+                x12_214=data.get("x12_214"),
+                contract_rates=data.get("contract_rates"),
+            )
+            _metrics["freight_audits"] += 1
+            _record_dispute_metrics(res)
+            return build_a2a_message_response(res, f"Completed freight audit (status={res.get('status')}).", context_id=context_id)
+        if skill == "generate-ack-997":
+            res = generate_ack_997(str(data.get("raw_x12", raw_text)), overrides=data.get("overrides"))
+            _metrics["acks_generated"] += 1
+            return build_a2a_message_response(res, "Generated ANSI X12 997 Functional Acknowledgment.", context_id=context_id)
+        if skill == "generate-dispute-824" or "audit_result" in data:
+            res = generate_dispute_824(
+                data.get("audit_result") or {},
+                original_control_number=str(data.get("original_control_number", "0001")),
+            )
+            return build_a2a_message_response(res, "Generated ANSI X12 824 Application Advice dispute notice.", context_id=context_id)
+        raw_x12 = data.get("raw_x12") if isinstance(data.get("raw_x12"), str) else raw_text
+        if raw_x12:
+            res = parse_x12(raw_x12)
+            if not res.get("valid_envelope") and not res.get("transaction_sets"):
+                return a2a_error_response(400, -32602, "Not a valid ANSI X12 payload.")
+            _metrics["parses"] += 1
+            return build_a2a_message_response(res, f"Parsed {len(res.get('transaction_sets', []))} ANSI X12 transaction set(s).", context_id=context_id)
+        return a2a_error_response(400, -32602, "Provide 'raw_x12', 'x12_850'+'x12_810', 'x12_210', or 'audit_result'.")
+    except ValueError as exc:
+        return a2a_error_response(400, -32602, str(exc))
+
+
+@app.get("/tasks/{task_id}")
+def a2a_get_task(task_id: str) -> Any:
+    """A2A v1.0 GetTask endpoint (stateless agent returns TaskNotFound -32001)."""
+    return task_not_found_response(task_id)
