@@ -1,0 +1,572 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "EDI Match Gate API",
+    "description": "Deterministic REST API & zero-dependency MCP server to parse ANSI X12 documents, run 3-way PO/ASN/Invoice matching (850/856/810), audit freight bills (210/204/214), generate ANSI X12 997 Functional Acknowledgments, and produce ANSI X12 824 Application Advice dispute notices.",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Health Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/health": {
+      "get": {
+        "summary": "V1 Health",
+        "operationId": "v1_health_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response V1 Health V1 Health Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/metrics": {
+      "get": {
+        "summary": "V1 Metrics",
+        "operationId": "v1_metrics_v1_metrics_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response V1 Metrics V1 Metrics Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/parse": {
+      "post": {
+        "summary": "V1 Parse",
+        "operationId": "v1_parse_v1_parse_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ParseX12Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response V1 Parse V1 Parse Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/match": {
+      "post": {
+        "summary": "V1 Match",
+        "operationId": "v1_match_v1_match_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response V1 Match V1 Match Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/audit-freight": {
+      "post": {
+        "summary": "V1 Audit Freight",
+        "operationId": "v1_audit_freight_v1_audit_freight_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuditFreightRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response V1 Audit Freight V1 Audit Freight Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/ack-997": {
+      "post": {
+        "summary": "V1 Ack 997",
+        "operationId": "v1_ack_997_v1_ack_997_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Ack997Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response V1 Ack 997 V1 Ack 997 Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/dispute-824": {
+      "post": {
+        "summary": "V1 Dispute 824",
+        "operationId": "v1_dispute_824_v1_dispute_824_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Dispute824Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response V1 Dispute 824 V1 Dispute 824 Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/llms.txt": {
+      "get": {
+        "summary": "Llms Txt",
+        "operationId": "llms_txt_llms_txt_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/robots.txt": {
+      "get": {
+        "summary": "Robots Txt",
+        "operationId": "robots_txt_robots_txt_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/agent-card.json": {
+      "get": {
+        "summary": "Agent Card V1",
+        "operationId": "agent_card_v1__well_known_agent_card_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    },
+    "/.well-known/agent.json": {
+      "get": {
+        "summary": "Agent Card V03",
+        "operationId": "agent_card_v03__well_known_agent_json_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Ack997Request": {
+        "properties": {
+          "raw_x12": {
+            "type": "string",
+            "maxLength": 500000,
+            "minLength": 1,
+            "title": "Raw X12",
+            "description": "Inbound ANSI X12 document to acknowledge."
+          },
+          "overrides": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Overrides",
+            "description": "Optional 997 control number or acceptance code overrides."
+          }
+        },
+        "type": "object",
+        "required": [
+          "raw_x12"
+        ],
+        "title": "Ack997Request"
+      },
+      "AuditFreightRequest": {
+        "properties": {
+          "x12_210": {
+            "type": "string",
+            "maxLength": 500000,
+            "minLength": 1,
+            "title": "X12 210",
+            "description": "ANSI X12 210 Motor Carrier Freight Invoice."
+          },
+          "x12_204": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X12 204",
+            "description": "Optional ANSI X12 204 Motor Carrier Load Tender."
+          },
+          "x12_214": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X12 214",
+            "description": "Optional ANSI X12 214 Shipment Status Message."
+          },
+          "contract_rates": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Contract Rates",
+            "description": "Optional contracted linehaul and approved accessorial rates."
+          }
+        },
+        "type": "object",
+        "required": [
+          "x12_210"
+        ],
+        "title": "AuditFreightRequest"
+      },
+      "Dispute824Request": {
+        "properties": {
+          "audit_result": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Audit Result",
+            "description": "Output dict from /v1/match or /v1/audit-freight."
+          },
+          "original_control_number": {
+            "type": "string",
+            "maxLength": 20,
+            "minLength": 1,
+            "title": "Original Control Number",
+            "description": "Control number of the disputed transaction.",
+            "default": "0001"
+          }
+        },
+        "type": "object",
+        "required": [
+          "audit_result"
+        ],
+        "title": "Dispute824Request"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MatchRequest": {
+        "properties": {
+          "x12_850": {
+            "type": "string",
+            "maxLength": 500000,
+            "minLength": 1,
+            "title": "X12 850",
+            "description": "ANSI X12 850 Purchase Order."
+          },
+          "x12_810": {
+            "type": "string",
+            "maxLength": 500000,
+            "minLength": 1,
+            "title": "X12 810",
+            "description": "ANSI X12 810 Invoice."
+          },
+          "x12_856": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 500000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "X12 856",
+            "description": "Optional ANSI X12 856 Advance Ship Notice (ASN)."
+          },
+          "tolerances": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tolerances",
+            "description": "Optional price/quantity/total matching tolerances."
+          }
+        },
+        "type": "object",
+        "required": [
+          "x12_850",
+          "x12_810"
+        ],
+        "title": "MatchRequest"
+      },
+      "ParseX12Request": {
+        "properties": {
+          "raw_x12": {
+            "type": "string",
+            "maxLength": 500000,
+            "minLength": 1,
+            "title": "Raw X12",
+            "description": "Raw ANSI X12 document string."
+          }
+        },
+        "type": "object",
+        "required": [
+          "raw_x12"
+        ],
+        "title": "ParseX12Request"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

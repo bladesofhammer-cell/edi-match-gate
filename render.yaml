@@ -1,0 +1,9 @@
+services:
+  - type: web
+    name: edi-match-gate
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: X402_ENABLED
+        value: "false"

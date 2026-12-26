@@ -1,0 +1,16 @@
+{
+  "name": "edi-match-gate",
+  "version": "1.0.0",
+  "description": "Deterministic ANSI X12 parser, 3-way PO/ASN/Invoice matcher (850/856/810), freight bill auditor (210/204/214), and 997/824 generator. Zero dependencies, zero LLM calls.",
+  "transport": "stdio",
+  "command": "python",
+  "args": ["mcp_server.py"],
+  "tools": [
+    "parse_x12",
+    "match_po_asn_invoice",
+    "audit_freight_bill",
+    "generate_ack_997",
+    "generate_dispute_824"
+  ],
+  "tags": ["edi", "x12", "supply-chain", "freight-audit", "3-way-match", "850", "810", "210", "997", "824", "mcp"]
+}
