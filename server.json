@@ -1,0 +1,33 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.bladesofhammer-cell/edi-match-gate",
+  "title": "EDI Match Gate",
+  "description": "Parse ANSI X12, run 3-way PO/ASN/Invoice match, audit freight bills, and emit 997/824 docs.",
+  "version": "1.0.0",
+  "websiteUrl": "https://bladesofhammer-cell.github.io/",
+  "repository": {
+    "url": "https://github.com/bladesofhammer-cell/edi-match-gate",
+    "source": "github",
+    "id": "1512113438"
+  },
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "transport": "stdio",
+      "entrypoint": "python mcp_server.py",
+      "restApiUrl": "https://edi-match-gate.onrender.com",
+      "openapiUrl": "https://edi-match-gate.onrender.com/openapi.json",
+      "llmsTxtUrl": "https://edi-match-gate.onrender.com/llms.txt",
+      "agentCardUrl": "https://edi-match-gate.onrender.com/.well-known/agent-card.json",
+      "rapidapiUrl": "https://rapidapi.com/bladesofhammercell/api/edi-match-gate",
+      "glamaUrl": "https://glama.ai/mcp/servers/bladesofhammer-cell/edi-match-gate",
+      "tools": [
+        "parse_x12",
+        "match_po_asn_invoice",
+        "audit_freight_bill",
+        "generate_ack_997",
+        "generate_dispute_824"
+      ],
+      "distributionNote": "Run from source via stdio (`python mcp_server.py`) or call the hosted REST API. Add a PyPI/OCI package or /mcp Streamable HTTP endpoint before publishing to registry.modelcontextprotocol.io."
+    }
+  }
+}
